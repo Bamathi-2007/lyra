@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Voice and conversation logic lives in `src/lib/lyra/` and `src/hooks/use-lyra-conversation.ts`; components in `src/components/lyra/` only render state and call the hook's actions. Why: real speech and AI services must be swappable without touching the interface.
+- Speech goes through the functions exported by `src/lib/lyra/speech.ts`, and answers through `assistantService` in `src/lib/lyra/assistant.ts`. Why: these are the integration points for future speech-to-text, text-to-speech, OCR and AI services.
+- `assistantService` returns `unavailable` until a real service is connected; never add canned or mock answers. Why: the app must not show fabricated civic information.
+- Brand colours are tokens in `src/styles.css`; components use tokens and the `lyra-*` classes there, never literal colours. Why: one place to keep the exact palette.
