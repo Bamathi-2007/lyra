@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Camera } from "lucide-react";
+import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { checkFormImage } from "@/lib/lyra/attachments";
 
@@ -10,15 +10,15 @@ export function FormImageUpload({ onSelect }: { onSelect: (file: File) => void }
   return (
     <div className="grid gap-3">
       <p className="text-sm text-muted-foreground">
-        Take or choose a clear photo of the paper form, up to 10 MB.
+        Choose a clear JPG or PNG photo, or a PDF of the form, up to 5 MB.
       </p>
       <input
         ref={input}
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,application/pdf"
         className="sr-only"
         tabIndex={-1}
-        aria-label="Form photo"
+        aria-label="Form photo or PDF"
         aria-describedby={error ? "lyra-photo-error" : undefined}
         onChange={(event) => {
           const file = event.target.files?.[0];
@@ -39,8 +39,8 @@ export function FormImageUpload({ onSelect }: { onSelect: (file: File) => void }
         className="h-12 justify-center gap-2"
         onClick={() => input.current?.click()}
       >
-        <Camera className="size-5" aria-hidden="true" />
-        Choose a photo
+        <Upload className="size-5" aria-hidden="true" />
+        Choose a photo or PDF
       </Button>
       {error && (
         <p id="lyra-photo-error" role="alert" className="text-sm text-destructive">

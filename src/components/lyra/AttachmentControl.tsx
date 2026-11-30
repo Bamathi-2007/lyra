@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Image as ImageIcon, Link2, Paperclip, X } from "lucide-react";
+import { FileText, Image as ImageIcon, Link2, Paperclip, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,13 +38,21 @@ export function AttachmentControl({
               alt="Preview of the attached form"
               className="size-9 rounded-full object-cover"
             />
+          ) : attachment.kind === "pdf" ? (
+            <span
+              role="img"
+              aria-label="PDF document"
+              className="grid size-9 place-items-center rounded-full bg-secondary text-accent"
+            >
+              <FileText className="size-4" aria-hidden="true" />
+            </span>
           ) : (
             <span className="grid size-9 place-items-center rounded-full bg-secondary">
               <Link2 className="size-4 text-accent" aria-hidden="true" />
             </span>
           )}
           <span className="truncate text-sm text-foreground">
-            {attachment.kind === "image" ? attachment.file.name : attachment.url}
+            {attachment.kind === "url" ? attachment.url : attachment.file.name}
           </span>
           <Button
             variant="ghost"
@@ -58,8 +66,9 @@ export function AttachmentControl({
         </div>
       )}
       {attachment && (
-        <p className="text-center text-xs text-muted-foreground">
-          Kept on this device only. Reading forms is not connected yet.
+        <p className="max-w-md text-center text-xs text-muted-foreground">
+          LYRA can read uploaded images and PDFs to explain their fields, without storing them or
+          submitting forms.
         </p>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
@@ -76,14 +85,14 @@ export function AttachmentControl({
           <DialogHeader>
             <DialogTitle className="font-display">Add a form</DialogTitle>
             <DialogDescription>
-              Share a photo of a paper form or the link to an online form.
+              Share a photo or PDF of a form, or the link to an online form.
             </DialogDescription>
           </DialogHeader>
           <Tabs defaultValue="photo">
             <TabsList className="grid h-11 w-full grid-cols-2">
               <TabsTrigger value="photo" className="gap-2">
                 <ImageIcon className="size-4" aria-hidden="true" />
-                Photo
+                Photo / PDF
               </TabsTrigger>
               <TabsTrigger value="link" className="gap-2">
                 <Link2 className="size-4" aria-hidden="true" />
@@ -92,9 +101,13 @@ export function AttachmentControl({
             </TabsList>
             <TabsContent value="photo" className="pt-4">
               <FormImageUpload
-                onSelect={(file) =>
-                  attach({ kind: "image", file, previewUrl: URL.createObjectURL(file) })
-                }
+                onSelect={(file) => {
+                  if (file.type.trim().toLowerCase() === "application/pdf") {
+                    attach({ kind: "pdf", file });
+                  } else {
+                    attach({ kind: "image", file, previewUrl: URL.createObjectURL(file) });
+                  }
+                }}
               />
             </TabsContent>
             <TabsContent value="link" className="pt-4">

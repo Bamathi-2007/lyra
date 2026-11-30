@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DevMicDiagRouteImport } from './routes/dev-mic-diag'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevMicDiagRoute = DevMicDiagRouteImport.update({
+  id: '/dev-mic-diag',
+  path: '/dev-mic-diag',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dev-mic-diag': typeof DevMicDiagRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dev-mic-diag': typeof DevMicDiagRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dev-mic-diag': typeof DevMicDiagRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/dev-mic-diag'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/dev-mic-diag'
+  id: '__root__' | '/' | '/dev-mic-diag'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DevMicDiagRoute: typeof DevMicDiagRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dev-mic-diag': {
+      id: '/dev-mic-diag'
+      path: '/dev-mic-diag'
+      fullPath: '/dev-mic-diag'
+      preLoaderRoute: typeof DevMicDiagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DevMicDiagRoute: DevMicDiagRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
