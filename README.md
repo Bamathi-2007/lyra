@@ -9,7 +9,7 @@ It starts cleanly **without any secret keys** in **Demo Mode**, and automaticall
 ## Quick Start (Keyless Demo Mode — No API Key Required)
 
 ```sh
-git clone <this-repository-url>
+git clone <https://github.com/Bamathi-2007/lyra>
 cd lyra
 npm install --legacy-peer-deps
 npm run dev
